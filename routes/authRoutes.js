@@ -1,13 +1,15 @@
 import express from 'express';
-import { register, login } from '../controllers/authController.js';
-import authMiddleware from '../middleware/authMiddleware.js';
+import AuthController  from '../controllers/authController.js';
+import AuthMiddleware from '../middleware/authMiddleware.js';
 
-const router = express.Router();
+// basically creates a mini Express app for authentication, which you can plug into the bigger app.
+const AuthRoutes = express.Router();
 
-router.post("/register", register);
-router.post("/login", login);
-router.get("/profile", authMiddleware, (req, res) => {
-    res.json({ message: "Welcome user!", userId: req.user.id });
+AuthRoutes.post("/register", AuthController.register);
+AuthRoutes.post("/login", AuthController.login);
+// check who is logged in based on token.
+AuthRoutes.get("/profile", AuthMiddleware, (req, res) => {
+    res.json(req.user);
 });
 
-export default router;
+export default AuthRoutes;

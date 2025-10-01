@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 import cors from 'cors';
 import dotenv from 'dotenv';
 
-import authRoutes from './routes/authRoutes.js';
+import AuthRoutes from './routes/authRoutes.js';
 
 
 dotenv.config(); // Load environment variables from .env file
@@ -21,7 +21,7 @@ mongoose.connect("mongodb://localhost:27017/myAppDB")
 .catch(err => console.log(err));
 
 //Routes
-app.use("/api/auth", authRoutes)
+app.use("/api/auth", AuthRoutes)
 
 // Example GET endpoint (typically GET uses req.query, not req.body, but kept for parity)
 app.get('/', (req, res) => {
